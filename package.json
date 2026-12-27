@@ -18,8 +18,11 @@
     "node": ">=18"
   },
   "scripts": {
-    "test": "node --test test/*.test.mjs",
-    "check": "biome check bin src test"
+    "test": "bun test --concurrent",
+    "lint": "bun lint",
+    "format": "bun fmt bin src test",
+    "format:check": "bun fmt bin src test --check",
+    "check": "bun lint --no-script && bun fmt --no-script --check bin src test"
   },
   "keywords": [
     "luma",
